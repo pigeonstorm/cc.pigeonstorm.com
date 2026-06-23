@@ -82,7 +82,7 @@
           <div class="filters__buttons">
             <label class="filters__checkbox">
               <input type="checkbox" class="filters__input" data-filter="discipline" value="twintip-shallow">
-              <span class="filters__label">Kitesurf Twintip (Shallow)</span>
+              <span class="filters__label">Kitesurf Twintip</span>
             </label>
             <label class="filters__checkbox">
               <input type="checkbox" class="filters__input" data-filter="discipline" value="wing-foil">
@@ -98,6 +98,7 @@
 
       <div class="filters__actions">
         <button class="filters__apply" id="apply-filters-btn">Apply Filters</button>
+        <button class="filters__reset" id="reset-filters-btn">Reset</button>
         <button class="filters__reset" id="clear-filters-btn">Clear All Filters</button>
         <span class="filters__count" id="filters-count">Showing 3 of 3 spots</span>
       </div>
@@ -107,8 +108,6 @@
   <!-- REGION 2.5: PIXEL MAP — spot locations on a stylized Corpus Christi bay -->
   <section class="map" id="map-region">
     <div class="map__container">
-      <span class="map__eyebrow">§ The Coastline</span>
-      <h2 class="map__title">Spots on the Bay</h2>
       <div class="map__stage">
         <img class="map__img" src="images/cc-map-base.png" alt="Map of the Corpus Christi area">
         <div class="mapo" id="map-overlay"><!-- pins injected by map.js for filtered spots --></div>

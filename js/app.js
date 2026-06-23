@@ -122,10 +122,19 @@
       U.$all(".filters__input").forEach(function (i) { i.checked = false; });
       refresh();
     }
+    // Restore the first-visit defaults (e.g. Beginner + Kitesurf Twintip).
+    function restoreDefaults() {
+      var def = F.defaultState();
+      Object.keys(def).forEach(function (k) { state[k] = def[k]; });
+      syncFilterInputs(state);
+      refresh();
+    }
     var clearBtn = U.$("#clear-filters-btn");
+    var resetBtn = U.$("#reset-filters-btn");
     var resetFromCarousel = U.$("#reset-from-carousel");
     var applyBtn = U.$("#apply-filters-btn");
     if (clearBtn) clearBtn.addEventListener("click", reset);
+    if (resetBtn) resetBtn.addEventListener("click", restoreDefaults);
     if (resetFromCarousel) resetFromCarousel.addEventListener("click", reset);
     if (applyBtn) applyBtn.addEventListener("click", function () {
       refresh();
@@ -255,7 +264,7 @@
 
   // Friendly labels for discipline codes (match the filter group copy).
   var DISCIPLINE_LABELS = {
-    "twintip-shallow": "Kitesurf Twintip (Shallow)",
+    "twintip-shallow": "Kitesurf Twintip",
     "wing-foil": "Wing Foil",
     "kite-foil": "Kite Foil"
   };
