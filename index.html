@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the best kiteboarding and wing foil spots in Corpus Christi, Texas with mesmerizing views and expert conditions.">
+  <meta property="og:title" content="Corpus Christi Kiteboarding & Wing Foil Spots">
+  <meta property="og:description" content="Explore Sunset Lake, Wildcat Park, McGee Beach and more—where thermal winds and protected waters meet adventure.">
+  <meta property="og:image" content="/images/hero-bg.jpg">
+  <title>Corpus Christi Kiteboarding & Wing Foil Spots | KiteCC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- REGION 1: HEADER -->
+  <header class="header header--compact" id="header-region">
+    <div class="header__content">
+      <h1 class="header__title">Corpus Christi Kiteboarding</h1>
+      <p class="header__tagline">Where Thermal Winds Meet Perfect Waters</p>
+    </div>
+  </header>
+
+  <!-- REGION 2: FILTERS -->
+  <section class="filters" id="filters-region">
+    <div class="filters__container">
+      <div class="filters__controls">
+        <!-- Wind direction (compass) filter -->
+        <div class="filters__group filters__group--wind">
+          <label class="filters__group-label">Wind Direction</label>
+          <div class="windrose" id="windrose-region">
+            <svg viewBox="0 0 200 200" class="windrose__svg" id="windrose-svg" role="group" aria-label="Wind direction selector">
+              <!-- Sectors + labels injected by app.js -->
+            </svg>
+          </div>
+        </div>
+
+        <!-- Spot Type Filter -->
+        <div class="filters__group">
+          <label class="filters__group-label">Spot Type</label>
+          <div class="filters__buttons">
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="spotType" value="flat-water">
+              <span class="filters__label">Flat Water</span>
+            </label>
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="spotType" value="bay">
+              <span class="filters__label">Bay</span>
+            </label>
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="spotType" value="beach">
+              <span class="filters__label">Beach</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Difficulty Filter -->
+        <div class="filters__group">
+          <label class="filters__group-label">Difficulty</label>
+          <div class="filters__buttons">
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="difficulty" value="beginner">
+              <span class="filters__label">Beginner</span>
+            </label>
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="difficulty" value="intermediate">
+              <span class="filters__label">Intermediate</span>
+            </label>
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="difficulty" value="advanced">
+              <span class="filters__label">Advanced</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Discipline Filter -->
+        <div class="filters__group">
+          <label class="filters__group-label">Discipline</label>
+          <div class="filters__buttons">
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="discipline" value="twintip-shallow">
+              <span class="filters__label">Kitesurf Twintip (Shallow)</span>
+            </label>
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="discipline" value="wing-foil">
+              <span class="filters__label">Wing Foil</span>
+            </label>
+            <label class="filters__checkbox">
+              <input type="checkbox" class="filters__input" data-filter="discipline" value="kite-foil">
+              <span class="filters__label">Kite Foil</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters__actions">
+        <button class="filters__apply" id="apply-filters-btn">Apply Filters</button>
+        <button class="filters__reset" id="clear-filters-btn">Clear All Filters</button>
+        <span class="filters__count" id="filters-count">Showing 3 of 3 spots</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGION 2.5: PIXEL MAP — spot locations on a stylized Corpus Christi bay -->
+  <section class="map" id="map-region">
+    <div class="map__container">
+      <span class="map__eyebrow">§ The Coastline</span>
+      <h2 class="map__title">Spots on the Bay</h2>
+      <div class="map__stage">
+        <img class="map__img" src="images/cc-map-base.png" alt="Map of the Corpus Christi area">
+        <div class="mapo" id="map-overlay"><!-- pins injected by map.js for filtered spots --></div>
+      </div>
+      <p class="map__legend" id="map-legend">Matching spots across the Corpus Christi bay</p>
+    </div>
+  </section>
+
+  <!-- REGION 3: SPOT LIST + DETAILS -->
+  <section class="details" id="details-region">
+    <div class="details__container">
+      <div class="spotlist" id="spot-list" aria-label="Filtered spots">
+        <!-- Spot buttons injected by app.js -->
+      </div>
+      <div class="details__content" id="details-content">
+        <!-- Selected spot details injected by app.js -->
+      </div>
+      <div class="details__no-match" id="no-match-message" style="display: none;">
+        <p>No spots match your filters</p>
+        <button class="carousel__reset-btn" id="reset-from-carousel">Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGION 5: FOOTER -->
+  <footer class="footer" id="footer-region">
+    <div class="footer__container">
+      <div class="footer__content">
+        <p class="footer__about">
+          Corpus Christi is the most consistently windy place in the U.S. with rideable thermal winds 17-21 mph averaging May through September. 
+          Shallow bay waters, flat-water spots, and protected teaching areas make it ideal for all skill levels.
+        </p>
+        <div class="footer__links">
+          <a href="https://kiteboarding.com" target="_blank" rel="noopener">Kiteboarding.com</a>
+          <span class="footer__divider">•</span>
+          <a href="https://kiteboardacademy.com/corpus-christi" target="_blank" rel="noopener">Lessons & Rentals</a>
+          <span class="footer__divider">•</span>
+          <a href="https://kiteboardingnorthpadreisland.com" target="_blank" rel="noopener">Wing Foil Academy</a>
+        </div>
+        <p class="footer__credit">Data sourced from kiteboarding.com and local operators. Built for riders, by riders.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Settings panel (hidden by default) -->
+  <div class="settings" id="settings-region">
+    <button class="settings__toggle" id="settings-toggle" aria-label="Open settings">⚙️</button>
+    <div class="settings__panel" id="settings-panel" style="display: none;">
+      <h3 class="settings__title">Settings</h3>
+      <label class="settings__checkbox">
+        <input type="checkbox" id="persist-filters" checked>
+        <span>Remember filters on reload</span>
+      </label>
+      <button class="settings__close" id="settings-close">Close</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
