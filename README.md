@@ -1,8 +1,9 @@
 # KiteCC — Corpus Christi Kiteboarding & Wing Foil Spots
 
-A mesmerizing, auto-rotating slideshow showcasing kiteboarding and wing-foil spots
-around Corpus Christi, Texas, with custom multi-dimension filtering. Pure static
-site — HTML5 + vanilla CSS3 + vanilla JS, no build step, no backend.
+A static site for finding kiteboarding, wing-foil and kite-foil spots around
+Corpus Christi, Texas — filter by wind direction, spot type, difficulty and
+discipline, and see the matching spots on an interactive map. Pure static site —
+HTML5 + vanilla CSS + vanilla JS, no build step, no backend.
 
 ## Run locally
 
@@ -23,48 +24,55 @@ npx http-server .
 
 ## Features
 
-- **Auto-rotating carousel** — advances every N seconds (default 5; configurable
-  2–10s via the floating ⚙ settings panel). Pauses on hover and on manual
-  navigation, resuming after 10s of inactivity.
-- **Custom filtering** — five dimensions, each multi-select:
-  - **Wind direction** — an interactive 8-point wind-rose chart (N/NE/E/SE/S/SW/W/NW);
-    click a sector to keep only the spots that fire on that wind. Active sectors
-    light up in the accent gradient.
-  - **Discipline:** kitesurf twintip (shallow), wing foil, kite foil
+- **Custom filtering** — four dimensions, each multi-select:
+  - **Wind direction** — an interactive 8-point wind-rose compass (N/NE/E/SE/S/SW/W/NW)
+    inside the filter grid; click a sector to keep only the spots that fire on that
+    wind. Active sectors light up bright yellow.
   - **Spot Type:** flat-water, bay, beach
   - **Difficulty:** beginner, intermediate, advanced
-  - **Season:** spring, summer, fall, winter, year-round
-  - Semantics: **OR within a dimension, AND across dimensions.** An empty
-    dimension imposes no constraint. Live count ("Showing X of Y spots"); a
-    no-match state offers a one-click clear. The wind rose and the checkboxes
-    share one filter state and stay in sync.
-- **Keyboard navigation** — ← / → change slides, Space toggles play/pause, Esc pauses;
-  rose sectors are focusable and toggle on Enter/Space.
-- **Persistence** — active filters (including wind directions) and settings persist in
-  `localStorage` (toggle "Remember filters on reload" in the settings panel to disable;
-  disabling clears the stored filters).
-- **Responsive** — four-column filters collapse to two ≤1024px and one ≤480px; the
-  wind rose stacks and centers ≤768px; details panel stacks ≤1024px; no horizontal
-  overflow at 375px.
-- **Visual style** — dark violet-black canvas, Fraunces serif display with a
-  magenta→iris→cyan gradient accent, JetBrains Mono eyebrows (inspired by omp.sh).
+  - **Discipline:** kitesurf twintip, wing foil, kite foil
+  - Semantics: **OR within a dimension, AND across dimensions.** An empty dimension
+    imposes no constraint. Live count ("Showing X of Y spots"); a no-match state
+    offers a one-click clear. The wind rose and the checkboxes share one filter
+    state and stay in sync.
+- **Interactive map** — the filtered spots are pinned on a pixelated Corpus Christi
+  base map (70% opacity); labels stay crisp, the selected spot's pin is highlighted,
+  and clicking a pin opens that spot's details.
+- **Spot list + details** — the filtered spots list below the map; pick one to see
+  description, conditions, disciplines, and clickable nearby spots.
+- **Filter controls** — **Apply Filters**, **Reset** (restores the first-visit
+  defaults: all spot types + Beginner + Kitesurf Twintip), and **Clear All Filters**
+  (empties everything).
+- **Persistence** — active filters persist in `localStorage` (toggle "Remember
+  filters on reload" in the ⚙ settings panel to disable).
+- **Responsive** — filters collapse 4→2 columns ≤1024px and 1 column ≤480px; the
+  spot list + details stack ≤1024px; no horizontal overflow at 375px.
+- **Visual style** — dark violet-black canvas, JetBrains Mono headers/eyebrows,
+  iris→cyan gradient accents, bright-yellow selection (inspired by omp.sh).
 - **Accessible** — ARIA labels on controls, keyboard operable, honors
   `prefers-reduced-motion`.
 
 ## Project layout
 
 ```
-kitecc.pigeonstorm.com/
-├── index.html          SPA shell — 5 regions: header, filters, carousel, details, footer
+cc.pigeonstorm.com/
+├── index.html          single page: header, filters (+ wind compass), map, spot list + details, footer
+├── CNAME               custom domain for GitHub Pages (cc.pigeonstorm.com)
+├── robots.txt          / sitemap.xml — SEO basics
+├── favicon.svg         brand mark (yellow pin)
 ├── css/
-│   ├── style.css       region-scoped styles, omp.sh-style dark/serif/gradient theme + wind rose
+│   ├── style.css       region-scoped styles, omp.sh-style dark/mono/gradient theme + wind rose
 │   └── responsive.css  breakpoint overrides (1024 / 768 / 480)
 ├── js/
-│   ├── data.js         window.SPOTS — the canonical spot data the UI reads
+│   ├── data.js         window.SPOTS — the canonical spot data the UI reads (incl. lat/lon)
 │   ├── utils.js        DOM + localStorage helpers (window.KCUtil)
-│   ├── filters.js      filter engine (window.KCFilters): applyFilters / toggle / matches
-│   ├── slideshow.js    Carousel class (window.KCCarousel): rotation, nav, thumbnails
-│   └── app.js          wiring: filter state, persistence, details render, keyboard, settings
+│   ├── filters.js      filter engine (window.KCFilters): applyFilters / toggle / defaultState
+│   ├── map.js          window.KCMap — pins filtered spots on the base map overlay
+│   └── app.js          wiring: filter state, persistence, spot list, details, map, wind rose
+├── images/
+│   ├── cc-map-base.png base Corpus Christi map (pins overlaid by map.js)
+│   ├── hero-bg.jpg     hero / OG image
+│   └── spots/          per-spot photos
 └── data/
     └── spots.json      same data as js/data.js, kept as the human-editable reference
 ```
@@ -127,47 +135,50 @@ the wind-rose filter matches against it. Use the 8-point set
 > Spots without a dedicated photo fall back to the gradient card. Replace any file in
 > `images/spots/` (keeping the `<id>.jpg` name) to use an exact on-location shot.
 
-## Deploy
+## Deploy — cc.pigeonstorm.com
 
-The site is fully static; any static host works. Pick one:
+The site is fully static (no build step); any static host works. A `CNAME` file
+(`cc.pigeonstorm.com`), `robots.txt`, and `sitemap.xml` are already committed.
+Pick one host:
+
+### GitHub Pages (matches the committed CNAME)
+1. Push this repo; in **Settings → Pages**, serve from the default branch root.
+2. The committed `CNAME` already sets the custom domain to `cc.pigeonstorm.com`.
+3. Create a DNS **CNAME** record for `cc` → `<user>.github.io`. Enable "Enforce HTTPS".
 
 ### Netlify (drag-and-drop or CLI)
 ```bash
 npm i -g netlify-cli
 netlify deploy --dir . --prod
 ```
-Then in the Netlify dashboard add the custom domain `kitecc.pigeonstorm.com` and
-point a DNS **CNAME** record for `kitecc` at the Netlify site
-(`<your-site>.netlify.app`). Netlify provisions HTTPS automatically.
+Then in the Netlify dashboard add the custom domain `cc.pigeonstorm.com` and point a
+DNS **CNAME** record for `cc` at the Netlify site (`<your-site>.netlify.app`).
+Netlify provisions HTTPS automatically. (Remove `CNAME` if Netlify objects — it's
+only required by GitHub Pages.)
 
 ### Vercel
 ```bash
 npm i -g vercel
 vercel --prod
 ```
-Add `kitecc.pigeonstorm.com` under the project's Domains, then create the DNS
-record Vercel shows (CNAME to `cname.vercel-dns.com`). HTTPS is automatic.
-
-### GitHub Pages
-1. Push this directory to a repo; in **Settings → Pages**, serve from the default
-   branch root.
-2. Add a `CNAME` file containing `kitecc.pigeonstorm.com`.
-3. Create a DNS **CNAME** for `kitecc` → `<user>.github.io`. Enable "Enforce HTTPS".
+Add `cc.pigeonstorm.com` under the project's Domains, then create the DNS record
+Vercel shows (CNAME to `cname.vercel-dns.com`). HTTPS is automatic.
 
 ### Self-hosted (nginx)
 Serve the directory as static files and terminate TLS with Let's Encrypt:
 ```nginx
 server {
   listen 443 ssl;
-  server_name kitecc.pigeonstorm.com;
-  root /var/www/kitecc.pigeonstorm.com;
+  server_name cc.pigeonstorm.com;
+  root /var/www/cc.pigeonstorm.com;
   index index.html;
   # ssl_certificate / ssl_certificate_key via certbot
 }
 ```
 ```bash
-sudo certbot --nginx -d kitecc.pigeonstorm.com
+sudo certbot --nginx -d cc.pigeonstorm.com
 ```
 
-In every case: create the `kitecc` DNS record in the `pigeonstorm.com` zone, then
-let the host issue the certificate.
+In every case: create the `cc` DNS record in the `pigeonstorm.com` zone, then let
+the host issue the certificate. After going live, update `og:image`/`canonical` in
+`index.html` only if the final URL differs from `https://cc.pigeonstorm.com/`.
