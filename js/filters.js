@@ -16,7 +16,7 @@
   // First-visit defaults: all spot types, beginner, kitesurf twintip.
   function defaultState() {
     return {
-      spotType: [],
+      spotType: ["flat-water", "bay", "beach"],
       difficulty: ["beginner"],
       windDir: [],
       discipline: ["twintip-shallow"],
