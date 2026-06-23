@@ -14,13 +14,13 @@
   // Pixel coords (at 1200x750) of each spot on the base map -> stored as percentages.
   var XY = {
     "wildcat-park": [455, 172],
-    "north-beach": [360, 271],
+    "north-beach": [372, 255],
     "mcgee-beach": [360, 311],
     "oleander-cole-park": [369, 364],
-    "am-beach": [458, 434],
+    "am-beach": [446, 424],
     "oso-bay": [475, 471],
     "nas-corpus-christi": [509, 469],
-    "grassy-point-carpets": [416, 268],
+    "grassy-point-carpets": [403, 256],
     "brozil": [390, 226],
     "packery-channel": [585, 565],
     "south-packery": [604, 579],
