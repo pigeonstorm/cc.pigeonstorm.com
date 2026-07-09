@@ -11,8 +11,8 @@ window.SPOTS = [
     "id": "wildcat-park",
     "name": "Portland (Wildcat)",
     "location": "Portland, TX",
-    "lat": 27.8731,
-    "lon": -97.3253,
+    "lat": 27.8651,
+    "lon": -97.3310,
     "spotType": [
       "bay",
       "flat-water"
@@ -59,8 +59,8 @@ window.SPOTS = [
     "id": "north-beach",
     "name": "North Beach",
     "location": "Corpus Christi, TX",
-    "lat": 27.8132,
-    "lon": -97.3905,
+    "lat": 27.8175,
+    "lon": -97.3878,
     "spotType": [
       "beach"
     ],
@@ -104,8 +104,8 @@ window.SPOTS = [
     "id": "mcgee-beach",
     "name": "McGee Beach",
     "location": "Corpus Christi, TX",
-    "lat": 27.7889,
-    "lon": -97.3905,
+    "lat": 27.7860,
+    "lon": -97.3888,
     "spotType": [
       "beach"
     ],
@@ -151,8 +151,8 @@ window.SPOTS = [
     "id": "oleander-cole-park",
     "name": "Oleander (Cole Park)",
     "location": "Corpus Christi, TX",
-    "lat": 27.7567,
-    "lon": -97.3839,
+    "lat": 27.7664,
+    "lon": -97.3861,
     "spotType": [
       "bay"
     ],
@@ -318,8 +318,8 @@ window.SPOTS = [
     "id": "grassy-point-carpets",
     "name": "Grassy Point / Carpets",
     "location": "Corpus Christi, TX",
-    "lat": 27.8146,
-    "lon": -97.352,
+    "lat": 27.6120,
+    "lon": -97.2988,
     "spotType": [
       "bay"
     ],
@@ -362,8 +362,8 @@ window.SPOTS = [
     "id": "brozil",
     "name": "Brozil",
     "location": "Corpus Christi, TX",
-    "lat": 27.84,
-    "lon": -97.37,
+    "lat": 27.6060,
+    "lon": -97.2870,
     "spotType": [
       "flat-water"
     ],
@@ -406,8 +406,8 @@ window.SPOTS = [
     "id": "packery-channel",
     "name": "Packery Channel",
     "location": "Corpus Christi, TX",
-    "lat": 27.634183,
-    "lon": -97.236064,
+    "lat": 27.6355,
+    "lon": -97.2330,
     "spotType": [
       "flat-water"
     ],
@@ -449,8 +449,8 @@ window.SPOTS = [
     "id": "south-packery",
     "name": "South Packery",
     "location": "Corpus Christi, TX",
-    "lat": 27.6258,
-    "lon": -97.223,
+    "lat": 27.6180,
+    "lon": -97.2095,
     "spotType": [
       "beach"
     ],
@@ -491,8 +491,8 @@ window.SPOTS = [
     "id": "jp-luby",
     "name": "JP Luby",
     "location": "Corpus Christi, TX",
-    "lat": 27.636,
-    "lon": -97.224,
+    "lat": 27.6237,
+    "lon": -97.1983,
     "spotType": [
       "beach"
     ],
@@ -532,8 +532,8 @@ window.SPOTS = [
     "id": "fish-pass",
     "name": "Fish Pass",
     "location": "Mustang Island, TX",
-    "lat": 27.665,
-    "lon": -97.175,
+    "lat": 27.6930,
+    "lon": -97.1840,
     "spotType": [
       "flat-water"
     ],
@@ -572,9 +572,9 @@ window.SPOTS = [
   {
     "id": "tanks",
     "name": "Tanks",
-    "location": "Corpus Christi, TX",
-    "lat": 27.645,
-    "lon": -97.298,
+    "location": "Mustang Island, TX",
+    "lat": 27.7160,
+    "lon": -97.1550,
     "spotType": [
       "flat-water"
     ],
@@ -622,8 +622,8 @@ window.SPOTS = [
     "id": "port-aransas",
     "name": "Port Aransas",
     "location": "Port Aransas, TX",
-    "lat": 27.8339,
-    "lon": -97.0611,
+    "lat": 27.8323,
+    "lon": -97.0504,
     "spotType": [
       "beach"
     ],
@@ -665,9 +665,9 @@ window.SPOTS = [
   {
     "id": "sunset-lake",
     "name": "Sunset Lake",
-    "location": "Corpus Christi, TX",
-    "lat": 27.8556,
-    "lon": -97.3186,
+    "location": "Portland, TX",
+    "lat": 27.8590,
+    "lon": -97.3500,
     "spotType": [
       "flat-water"
     ],
