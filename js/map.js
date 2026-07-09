@@ -13,22 +13,22 @@
 
   // Pixel coords (at 1200x750) of each spot on the base map -> stored as percentages.
   var XY = {
-    "wildcat-park": [455, 172],
-    "north-beach": [372, 255],
-    "mcgee-beach": [360, 311],
-    "oleander-cole-park": [369, 364],
-    "am-beach": [451, 440],
+    "wildcat-park": [446, 186],
+    "north-beach": [363, 264],
+    "mcgee-beach": [361, 316],
+    "oleander-cole-park": [365, 348],
+    "am-beach": [458, 434],
     "oso-bay": [475, 471],
     "nas-corpus-christi": [509, 469],
-    "grassy-point-carpets": [355, 242],
-    "brozil": [390, 226],
-    "packery-channel": [585, 565],
-    "south-packery": [604, 579],
-    "jp-luby": [602, 562],
-    "fish-pass": [674, 514],
-    "tanks": [495, 547],
-    "port-aransas": [840, 237],
-    "sunset-lake": [465, 201]
+    "grassy-point-carpets": [493, 602],
+    "brozil": [510, 612],
+    "packery-channel": [589, 563],
+    "south-packery": [623, 592],
+    "jp-luby": [640, 583],
+    "fish-pass": [661, 469],
+    "tanks": [703, 431],
+    "port-aransas": [856, 240],
+    "sunset-lake": [418, 196]
   };
 
   var state = { overlay: null, onPick: null, markers: {} };
